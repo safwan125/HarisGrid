@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-display), Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-light: var(--accent-light);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Semantic status colors */
+  --color-verified: var(--verified);
+  --color-verified-bg: var(--verified-bg);
+  --color-verified-border: var(--verified-border);
+
+  --color-pending: var(--pending);
+  --color-pending-bg: var(--pending-bg);
+  --color-pending-border: var(--pending-border);
+
+  --color-rejected: var(--rejected);
+  --color-rejected-bg: var(--rejected-bg);
+  --color-rejected-border: var(--rejected-border);
+
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+
+  --color-emergency: var(--emergency);
+  --color-emergency-bg: var(--emergency-bg);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  --shadow-subtle: 0 1px 3px 0 rgba(15, 56, 48, 0.05), 0 1px 2px -1px rgba(15, 56, 48, 0.05);
+  --shadow-card: 0 4px 14px -2px rgba(15, 56, 48, 0.07), 0 2px 6px -2px rgba(15, 56, 48, 0.04);
+  --shadow-elevated: 0 14px 30px -4px rgba(15, 56, 48, 0.12), 0 6px 14px -2px rgba(15, 56, 48, 0.06);
+}
+
+:root {
+  /* LIGHT THEME ONLY - Indian Cooperative Design: Forest Teal, Saffron Terracotta, Warm Linen */
+  --background: #fbf9f5;
+  --foreground: #1c2430;
+  --card: #ffffff;
+  --card-foreground: #1c2430;
+  --popover: #ffffff;
+  --popover-foreground: #1c2430;
+
+  --primary: #0f3830;
+  --primary-foreground: #ffffff;
+  --primary-hover: #0a2722;
+  --primary-light: #eaf3f0;
+
+  --secondary: #e8e4dc;
+  --secondary-foreground: #22292f;
+
+  --muted: #f1ede5;
+  --muted-foreground: #5a6575;
+
+  --accent: #d95d39;
+  --accent-foreground: #ffffff;
+  --accent-light: #fdf2ee;
+
+  --border: #e4dfd5;
+  --input: #ded8cd;
+  --ring: #0f3830;
+
+  /* Semantic status colors (Strict WCAG AA contrast) */
+  --verified: #0b6848;
+  --verified-bg: #edfbf4;
+  --verified-border: #a4e5c3;
+
+  --pending: #9a5200;
+  --pending-bg: #fff8e8;
+  --pending-border: #fed894;
+
+  --rejected: #b91c1c;
+  --rejected-bg: #fef2f2;
+  --rejected-border: #fecaca;
+
+  --warning: #a16207;
+  --warning-bg: #fefce8;
+
+  --emergency: #991b1b;
+  --emergency-bg: #fee2e2;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Touch targets rule */
+button, a, input, select, textarea {
+  touch-action: manipulation;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
