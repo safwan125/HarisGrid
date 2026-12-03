@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoDispatch Demo – Geospatial & Real-Time Module</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: fixed-height app. Left = request + candidates. Right = map with live tracking card, bottom = log / API / SQL tabs. */
+:root{
+  --bg:#f3f5f4; --panel:#ffffff; --ink:#18231f; --muted:#5d6b65; --line:#dde3e0;
+  --brand:#0f6b57; --brand-soft:#e0f1ec; --emerg:#c8321f; --emerg-soft:#fbe6e2;
+  --warn:#a86300; --warn-soft:#fdf0d8; --ok:#1d7a3d; --route:#2f6fdb;
+  --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 18px;background:var(--brand);color:#fff}
+header h1{font-size:17px;margin:0;font-weight:700;letter-spacing:.01em}
+header small{opacity:.85;font-size:12px}
+.pill{font-size:11px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.18);white-space:nowrap}
+main{flex:1;min-height:0;display:grid;grid-template-columns:350px 1fr}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:16px}
+h2{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;font-weight:600}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 3px}
+select,button{font:inherit}
+select{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--brand)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);margin:7px 0}
+.hint{font-size:12px;color:var(--muted);background:var(--bg);padding:7px 9px;border-radius:6px;margin-top:8px}
+.btn{border:0;border-radius:6px;padding:9px 12px;font-weight:600;cursor:pointer;background:var(--brand);color:#fff;width:100%}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.emerg{background:var(--emerg)}
+.btns{display:grid;gap:8px;margin-top:10px}
+.switch{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.switch button{flex:1;padding:8px;border:0;background:#fff;cursor:pointer;font-weight:600;color:var(--muted)}
+.switch button.on{background:var(--brand);color:#fff}
+.switch button.on.e{background:var(--emerg)}
+.cand{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;cursor:pointer}
+.cand:hover{border-color:var(--brand)}
+.cand.sel{border-color:var(--brand);background:var(--brand-soft)}
+.rank{width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.cand b{display:block;font-size:13px}
+.cand span{font-size:11px;color:var(--muted)}
+.dist{font-family:var(--mono);font-size:13px;font-weight:500;text-align:right}
+details{font-size:12px;color:var(--muted)}
+details summary{cursor:pointer;margin-bottom:6px}
+.ex{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.ex em{font-style:normal;color:var(--warn)}
+.stage{display:flex;flex-direction:column;min-width:0;min-height:0}
+.mapwrap{position:relative;flex:1;min-height:200px;background:#e8ecea}
+#map{position:absolute;inset:0}
+.card{position:absolute;z-index:1000;top:12px;right:12px;width:270px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;box-shadow:0 4px 18px rgba(0,0,0,.14)}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;letter-spacing:.04em}
+.b-idle{background:var(--bg);color:var(--muted)}
+.b-live{background:#dff3e5;color:var(--ok)}
+.b-stale{background:var(--warn-soft);color:var(--warn)}
+.b-end{background:var(--brand-soft);color:var(--brand)}
+.b-em{background:var(--emerg-soft);color:var(--emerg)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:12px;margin-top:10px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;text-align:right;font-family:var(--mono)}
+.consent{font-size:11px;color:var(--muted);margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.legend{position:absolute;z-index:1000;left:12px;bottom:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:11px;display:grid;gap:4px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.bottom{height:230px;background:var(--panel);border-top:1px solid var(--line);display:flex;flex-direction:column}
+.tabs{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:9px 12px;cursor:pointer;color:var(--muted);font-weight:600;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--brand);border-bottom-color:var(--brand)}
+.pane{flex:1;overflow:auto;padding:10px 14px;font-family:var(--mono);font-size:12px;line-height:1.55;display:none}
+.pane.on{display:block}
+.pane pre{margin:0 0 10px;white-space:pre-wrap}
+.pane h3{font-family:var(--sans);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:6px 0 4px}
+.ln{display:grid;grid-template-columns:54px 1fr;gap:8px}
+.ln .t{color:var(--muted)} .ln.e .m{color:var(--emerg);font-weight:600} .ln.w .m{color:var(--warn)} .ln.g .m{color:var(--ok)}
+.mk{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.mk.w{background:var(--brand)} .mk.x{background:#9aa5a0;width:14px;height:14px;font-size:0}
+.mk.c{background:#18231f;border-radius:6px} .mk.sel{outline:3px solid var(--route);outline-offset:1px}
+.mk.em{background:var(--emerg)} .mk.live{background:var(--route);width:30px;height:30px}
+@media(max-width:860px){main{grid-template-columns:1fr;overflow:auto}aside{border-right:0}.stage{height:80vh}.card{width:220px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>GeoDispatch · Geospatial &amp; Real-Time Services Module</h1>
+  <small>Cooperative Gig Services Platform · Member 4 · Arjun Raj (12315109)</small></div>
+  <span class="pill">Demo build · simulated workers · Leaflet + OSM + OSRM</span>
+</header>
+
+<main>
+<aside>
+  <section>
+    <h2>1 · Service request</h2>
+    <label for="skill">Skill required</label>
+    <select id="skill">
+      <option value="electrician">Electrician</option>
+      <option value="plumber">Plumber</option>
+      <option value="caregiver">Elderly caregiver</option>
+      <option value="cleaner">Cleaner</option>
+      <option value="carpenter">Carpenter</option>
+    </select>
+    <label for="radius">Search radius: <b id="rv">10.0</b> km <span style="color:var(--muted)">(blueprint max 10 km)</span></label>
+    <input id="radius" type="range" min="1" max="10" step="0.5" value="10">
+    <label>Urgency</label>
+    <div class="switch"><button id="uStd" class="on">Standard</button><button id="uEm" class="e">Emergency</button></div>
+    <div class="hint">Click anywhere on the map (or drag the black pin) to set the customer's service location.</div>
+    <div class="btns">
+      <button class="btn" id="btnSearch">Find nearby workers</button>
+      <button class="btn" id="btnDispatch" disabled>Dispatch request</button>
+      <button class="btn ghost" id="btnReset">Reset demo</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Failure simulation</h2>
+    <label class="chk"><input type="checkbox" id="failRoute"> Routing service (OSRM) unavailable</label>
+    <label class="chk"><input type="checkbox" id="lossConn" disabled> Drop worker connection (during tracking)</label>
+  </section>
+
+  <section>
+    <h2>2 · Eligible candidates <span id="cnt"></span></h2>
+    <div id="cands"><div class="hint">Run a search to see PostGIS-style results ranked by distance.</div></div>
+    <details id="exWrap" hidden><summary id="exSum"></summary><div id="exList"></div></details>
+  </section>
+</aside>
+
+<div class="stage">
+  <div class="mapwrap">
+    <div id="map"></div>
+    <div class="card">
+      <div class="row"><b>Live tracking</b><span class="badge b-idle" id="trBadge">IDLE</span></div>
+      <dl class="kv">
+        <dt>Booking</dt><dd id="kBook">—</dd>
+        <dt>Worker</dt><dd id="kWorker">—</dd>
+        <dt>Distance left</dt><dd id="kLeft">—</dd>
+        <dt>ETA (route)</dt><dd id="kEta">—</dd>
+        <dt>Last update</dt><dd id="kLast">—</dd>
+        <dt>Route source</dt><dd id="kSrc">—</dd>
+      </dl>
+      <div class="consent">Tracking runs only for an accepted job, with worker consent. Visible to the booking's customer and cooperative staff only. It stops on completion.</div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#18231f;border-radius:3px"></i>Customer location</span>
+      <span><i style="background:var(--brand)"></i>Eligible worker</span>
+      <span><i style="background:#9aa5a0"></i>Filtered out</span>
+      <span><i style="background:var(--route)"></i>Tracked worker</span>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="tabs">
+      <button class="on" data-t="log">Dispatch &amp; tracking log</button>
+      <button data-t="api">API payloads</button>
+      <button data-t="sql">PostGIS query</button>
+    </div>
+    <div class="pane on" id="p-log"></div>
+    <div class="pane" id="p-api"><h3>POST /geo/nearby-workers · request</h3><pre id="apiReq">(run a search)</pre><h3>response (top 3)</h3><pre id="apiRes"></pre><h3>WebSocket /tracking/{booking_id} · latest message</h3><pre id="apiWs">(no active booking)</pre></div>
+    <div class="pane" id="p-sql"><h3>Equivalent query this demo mimics in JavaScript (haversine)</h3><pre id="sqlTxt"></pre></div>
+  </div>
+</div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const CENTER = [31.2560, 75.7050]; // Phagwara, Punjab
+
+// ---- Mock worker table (stands in for the PostGIS `workers` table) ----
+const W = [
+ ["W-101","Ravi Kumar","Phagwara Electricians Coop","electrician",1,1,4.8,31.2610,75.7140],
+ ["W-102","Sukhdev Singh","Phagwara Electricians Coop","electrician",1,1,4.6,31.2480,75.6900],
+ ["W-103","Manoj Yadav","Jalandhar Labour Society","electrician",1,1,4.2,31.3260,75.5790],
+ ["W-104","Imran Ali","Phagwara Electricians Coop","electrician",0,1,4.9,31.2570,75.7100],
+ ["W-105","Gurpreet Kaur","Green Care Society","caregiver",1,1,4.9,31.2650,75.7020],
+ ["W-106","Anita Devi","Green Care Society","caregiver",1,0,4.5,31.2520,75.7200],
+ ["W-107","Harjeet Singh","Phagwara Plumbers Coop","plumber",1,1,4.7,31.2700,75.7250],
+ ["W-108","Deepak Sharma","Phagwara Plumbers Coop","plumber",1,1,4.4,31.2400,75.7300],
+ ["W-109","Baljit Singh","Jalandhar Labour Society","plumber",1,1,4.1,31.3400,75.7600],
+ ["W-110","Sunita Rani","Clean Homes Society","cleaner",1,1,4.6,31.2590,75.6960],
+ ["W-111","Mohan Lal","Clean Homes Society","cleaner",1,1,4.3,31.2300,75.7000],
+ ["W-112","Karan Verma","Phagwara Carpenters Coop","carpenter",1,1,4.5,31.2620,75.7080],
+ ["W-113","Parminder Singh","Phagwara Electricians Coop","electrician",1,1,4.3,31.2430,75.7230],
+ ["W-114","Rakesh Gupta","Phagwara Electricians Coop","electrician",1,0,4.7,31.2550,75.7000],
+ ["W-115","Neha Sharma","Green Care Society","caregiver",1,1,4.4,31.2800,75.7400],
+ ["W-116","Vikas Thakur","Phagwara Plumbers Coop","plumber",1,1,4.8,31.2650,75.6850]
+].map(r=>({id:r[0],name:r[1],society:r[2],skill:r[3],verified:!!r[4],available:!!r[5],rating:r[6],lat:r[7],lng:r[8]}));
+
+// ---- State ----
+let urgent=false, cust={lat:31.2585,lng:75.7075}, result=null, selected=null;
+let timers=[], t0=Date.now(), booking=null, tracking=null;
+
+// ---- Map ----
+const map = L.map('map',{zoomControl:true}).setView(CENTER,13);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri, HERE, Garmin, OpenStreetMap contributors'}).addTo(map);
+const icon=(cls,txt='')=>L.divIcon({className:'',html:`<div class="mk ${cls}">${txt}</div>`,iconSize:[26,26],iconAnchor:[13,13]});
+const custMarker=L.marker([cust.lat,cust.lng],{icon:icon('c','C'),draggable:true,zIndexOffset:1000}).addTo(map);
+const radiusCircle=L.circle([cust.lat,cust.lng],{radius:10000,color:'#0f6b57',weight:1.5,fillOpacity:.04}).addTo(map);
+let workerLayer=L.layerGroup().addTo(map), routeLine=null, trailLine=null, liveMarker=null;
+map.on('click',e=>{ if(!booking) setCust(e.latlng.lat,e.latlng.lng) });
+custMarker.on('dragend',()=>{const p=custMarker.getLatLng(); setCust(p.lat,p.lng)});
+function setCust(lat,lng){ if(booking) return; cust={lat,lng}; custMarker.setLatLng([lat,lng]); radiusCircle.setLatLng([lat,lng]); clearResults(); }
+
+// ---- Utilities ----
+function hav(a,b,c,d){const R=6371000,r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b);
+  const h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h));}
+const km=m=>(m/1000).toFixed(2)+' km';
+const fmtT=s=>s>=60?Math.floor(s/60)+' min '+Math.round(s%60)+' s':Math.round(s)+' s';
+function log(msg,kind=''){const el=document.createElement('div');el.className='ln '+kind;
+  el.innerHTML=`<span class="t">+${((Date.now()-t0)/1000).toFixed(1)}s</span><span class="m"></span>`;
+  el.querySelector('.m').textContent=msg; const p=$('p-log'); p.appendChild(el); p.scrollTop=p.scrollHeight;}
+const later=(fn,ms)=>{const id=setTimeout(fn,ms);timers.push(id);return id};
+
+// ---- 1. Spatial search (mirrors ST_DWithin + ST_Distance) ----
+function search(){
+  clearResults(); t0=Date.now(); $('p-log').innerHTML='';
+  const skill=$('skill').value, radius=parseFloat($('radius').value)*1000;
+  const ok=[], out=[];
+  W.forEach(w=>{
+    const d=hav(cust.lat,cust.lng,w.lat,w.lng); const o={...w,d};
+    if(!w.verified) out.push({...o,why:'not verified'});
+    else if(!w.available) out.push({...o,why:'unavailable'});
+    else if(w.skill!==skill) out.push({...o,why:'skill: '+w.skill});
+    else if(d>radius) out.push({...o,why:'outside radius'});
+    else ok.push(o);
+  });
+  ok.sort((a,b)=>a.d-b.d);
+  result={ok,out,skill,radius};
+  draw(); renderList();
+  log(`Request: skill=${skill}, radius=${radius/1000} km, urgency=${urgent?'EMERGENCY':'standard'}`);
+  log(`Spatial query returned ${ok.length} eligible workers; ${out.length} filtered out.`, ok.length?'g':'w');
+  if(!ok.length) log('No eligible workers. Try a larger radius or another location.','w');
+  $('btnDispatch').disabled=!ok.length;
+  const req={latitude:+cust.lat.toFixed(5),longitude:+cust.lng.toFixed(5),skill_id:skill,radius_m:radius,urgent};
+  $('apiReq').textContent=JSON.stringify(req,null,2);
+  $('apiRes').textContent=JSON.stringify({count:ok.length,workers:ok.slice(0,3).map(w=>({id:w.id,name:w.name,distance_meters:Math.round(w.d),rating:w.rating}))},null,2);
+  $('sqlTxt').textContent=
+`SELECT id, name,
+       ST_Distance(location,
+         ST_SetSRID(ST_MakePoint(${cust.lng.toFixed(5)}, ${cust.lat.toFixed(5)}), 4326)::geography) AS distance_meters
+FROM workers
+WHERE is_verified = TRUE
+  AND is_available = TRUE
+  AND skill_id = '${skill}'
+  AND ST_DWithin(location,
+        ST_SetSRID(ST_MakePoint(${cust.lng.toFixed(5)}, ${cust.lat.toFixed(5)}), 4326)::geography,
+        ${radius})
+ORDER BY distance_meters ASC;   -- backed by a GiST index on workers.location`;
+}
+function draw(){
+  workerLayer.clearLayers(); radiusCircle.setRadius(result.radius);
+  result.out.forEach(w=>L.marker([w.lat,w.lng],{icon:icon('x'),iconSize:[14,14]}).bindTooltip(`${w.name} · filtered (${w.why})`).addTo(workerLayer));
+  result.ok.forEach((w,i)=>{
+    const m=L.marker([w.lat,w.lng],{icon:icon('w'+(urgent?' em':''),i+1)}).bindTooltip(`${w.name} · ${km(w.d)}`).addTo(workerLayer);
+    m.on('click',()=>pick(w.id)); w.marker=m;
+  });
+  map.fitBounds(radiusCircle.getBounds(),{padding:[20,20]});
+}
+function renderList(){
+  const c=$('cands'); c.innerHTML=''; $('cnt').textContent=`(${result.ok.length})`;
+  result.ok.forEach((w,i)=>{
+    const d=document.createElement('div'); d.className='cand'; d.dataset.id=w.id;
+    d.innerHTML=`<div class="rank">${i+1}</div><div><b></b><span></span></div><div class="dist">${km(w.d)}</div>`;
+    d.querySelector('b').textContent=w.name; d.querySelector('span').textContent=`${w.society} · ★ ${w.rating}`;
+    d.onclick=()=>pick(w.id); c.appendChild(d);
+  });
+  if(!result.ok.length) c.innerHTML='<div class="hint">No eligible workers in range.</div>';
+  $('exWrap').hidden=!result.out.length; $('exSum').textContent=`Filtered out (${result.out.length}) – shown grey on map`;
+  $('exList').innerHTML=''; result.out.sort((a,b)=>a.d-b.d).forEach(w=>{
+    const e=document.createElement('div'); e.className='ex'; e.innerHTML='<span></span><em></em>';
+    e.children[0].textContent=`${w.name} (${km(w.d)})`; e.children[1].textContent=w.why; $('exList').appendChild(e);});
+}
+function pick(id){ selected=id; document.querySelectorAll('.cand').forEach(e=>e.classList.toggle('sel',e.dataset.id===id));
+  const w=result.ok.find(x=>x.id===id); if(w) map.panTo([w.lat,w.lng]); }
+function clearResults(){ result=null; workerLayer.clearLayers(); $('cands').innerHTML='<div class="hint">Run a search to see PostGIS-style results ranked by distance.</div>';
+  $('exWrap').hidden=true; $('cnt').textContent=''; $('btnDispatch').disabled=true; radiusCircle.setRadius(parseFloat($('radius').value)*1000); }
+
+// ---- 2. Dispatch (standard queue vs emergency priority) ----
+function dispatch(){
+  if(!result||!result.ok.length||booking) return;
+  $('btnSearch').disabled=$('btnDispatch').disabled=true;
+  const id='BK-'+(1000+Math.floor(Math.random()*900)); booking=id; t0=Date.now(); $('p-log').innerHTML='';
+  $('kBook').textContent=id;
+  const top=result.ok;
+  if(urgent){
+    $('trBadge').className='badge b-em'; $('trBadge').textContent='EMERGENCY';
+    log(`${id}: EMERGENCY – batch queue bypassed, priority path used.`,'e');
+    const n=top.slice(0,3);
+    log(`Redis pub/sub: notifying ${n.length} nearest eligible workers at once: ${n.map(w=>w.name).join(', ')}`,'e');
+    log('Skill verification and availability checks still applied.','');
+    const winner=n[Math.min(n.length-1,1)]||n[0];
+    later(()=>log(`${winner.name} accepted (${km(winner.d)} away). Other offers withdrawn.`,'g'),1800);
+    later(()=>startTracking(id,winner),2000);
+  }else{
+    log(`${id}: standard request queued in batch (waiting for next dispatch cycle).`);
+    later(()=>log(`Batch cycle ran. Offer sent to nearest worker: ${top[0].name} (${km(top[0].d)}).`),3500);
+    later(()=>log(`${top[0].name} accepted.`,'g'),5500);
+    later(()=>startTracking(id,top[0]),5600);
+  }
+}
+
+// ---- 3. Tracking ----
+async function getRoute(w){
+  if($('failRoute').checked) return null;
+  try{
+    const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),6000);
+    const url=`https://router.project-osrm.org/route/v1/driving/${w.lng},${w.lat};${cust.lng},${cust.lat}?overview=full&geometries=geojson`;
+    const r=await fetch(url,{signal:ctl.signal}); clearTimeout(to);
+    const j=await r.json(); const rt=j.routes&&j.routes[0]; if(!rt) return null;
+    return {pts:rt.geometry.coordinates.map(c=>[c[1],c[0]]),dist:rt.distance,dur:rt.duration};
+  }catch(e){return null}
+}
+async function startTracking(id,w){
+  workerLayer.eachLayer(l=>{});
+  $('kWorker').textContent=w.name; $('trBadge').className='badge b-idle'; $('trBadge').textContent='ROUTING…';
+  log(`Requesting route ${w.name} → customer from OSRM…`);
+  const rt=await getRoute(w); let pts,total,dur=null;
+  if(rt){pts=rt.pts;total=rt.dist;dur=rt.dur;log(`Route received: ${km(total)} by road, ${fmtT(dur)}.`,'g');$('kSrc').textContent='OSRM road';}
+  else{pts=[[w.lat,w.lng],[cust.lat,cust.lng]];total=hav(w.lat,w.lng,cust.lat,cust.lng);
+    log('Routing service unavailable. Showing straight line only; no ETA is shown.','w');$('kSrc').textContent='straight line';}
+  // cumulative distances
+  const cum=[0]; for(let i=1;i<pts.length;i++) cum.push(cum[i-1]+hav(pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1]));
+  const len=cum[cum.length-1]||1, SIM=24; // whole trip takes ~24 s on screen
+  workerLayer.clearLayers(); radiusCircle.setStyle({opacity:.3,fillOpacity:0});
+  routeLine=L.polyline(pts,{color:'#2f6fdb',weight:5,opacity:.5,dashArray:rt?null:'6 8'}).addTo(map);
+  trailLine=L.polyline([pts[0]],{color:'#0f6b57',weight:5}).addTo(map);
+  liveMarker=L.marker(pts[0],{icon:icon('w live','🔧'.length?'W':'W'),zIndexOffset:900}).addTo(map);
+  map.fitBounds(routeLine.getBounds(),{padding:[60,60]});
+  $('lossConn').disabled=false;
+  log(`Tracking started for ${id} (worker consent recorded). WS /tracking/${id} open.`,'g');
+  tracking={id,w,pts,cum,len,dur,start:Date.now(),SIM,lastPub:Date.now(),tick:0,done:false,lastPos:pts[0]};
+  tracking.iv=setInterval(trackTick,1000); tracking.ui=setInterval(refreshUI,400); trackTick();
+}
+function posAt(T,d){const {pts,cum}=T; if(d>=T.len) return pts[pts.length-1];
+  let i=1; while(i<cum.length&&cum[i]<d) i++; const seg=(cum[i]-cum[i-1])||1, f=(d-cum[i-1])/seg;
+  return [pts[i-1][0]+(pts[i][0]-pts[i-1][0])*f, pts[i-1][1]+(pts[i][1]-pts[i-1][1])*f];}
+function trackTick(){
+  const T=tracking; if(!T||T.done) return; T.tick++;
+  const frac=Math.min(1,(Date.now()-T.start)/1000/T.SIM); T.frac=frac;     // true progress (worker keeps moving)
+  if($('lossConn').checked) return;                                         // no publish while the link is down
+  const p=posAt(T,frac*T.len); T.lastPos=p; T.lastPub=Date.now(); T.pubFrac=frac;
+  liveMarker.setLatLng(p); trailLine.addLatLng(p);
+  const msg={worker_id:T.w.id,latitude:+p[0].toFixed(5),longitude:+p[1].toFixed(5),timestamp:new Date().toISOString()};
+  $('apiWs').textContent=JSON.stringify(msg,null,2);
+  if(T.tick%6===1) log(`WS update → customer view: ${msg.latitude}, ${msg.longitude}`);
+  if(frac>=1) finish();
+}
+function refreshUI(){
+  const T=tracking; if(!T) return;
+  const age=(Date.now()-T.lastPub)/1000, f=T.pubFrac||0;
+  const left=Math.max(0,T.len*(1-f));
+  $('kLeft').textContent=km(left);
+  $('kEta').textContent=T.done?'arrived':(T.dur?fmtT(T.dur*(1-f)):'unavailable');
+  if(T.done) return;
+  $('kLast').textContent=age<1.5?'just now':Math.round(age)+' s ago';
+  if(age>3.5){ $('trBadge').className='badge b-stale'; $('trBadge').textContent='STALE · NOT LIVE';
+    if(!T.warned){T.warned=true;log('No update for >3 s. UI marks position as stale, not live.','w');}
+  } else { $('trBadge').className='badge b-live'; $('trBadge').textContent='LIVE';
+    if(T.warned){T.warned=false;log('Connection restored. Live updates resumed.','g');} }
+}
+function finish(){
+  const T=tracking; T.done=true; clearInterval(T.iv); clearInterval(T.ui);
+  $('trBadge').className='badge b-end'; $('trBadge').textContent='ARRIVED · TRACKING ENDED';
+  $('kLeft').textContent='0.00 km'; $('kEta').textContent='arrived'; $('lossConn').disabled=true; $('lossConn').checked=false;
+  log(`${T.w.name} arrived at the service location. Tracking channel closed; status event recorded.`,'g');
+  log('Precise location history is not retained after completion.');
+  $('btnSearch').disabled=false;
+}
+
+// ---- Wiring ----
+$('radius').oninput=e=>{$('rv').textContent=(+e.target.value).toFixed(1); if(!booking) radiusCircle.setRadius(e.target.value*1000)};
+function setU(v){ if(booking) return; urgent=v; $('uStd').classList.toggle('on',!v); $('uEm').classList.toggle('on',v); if(result) search(); }
+$('uStd').onclick=()=>setU(false); $('uEm').onclick=()=>setU(true);
+$('btnSearch').onclick=search; $('btnDispatch').onclick=dispatch; $('btnReset').onclick=resetAll;
+function resetAll(){
+  timers.forEach(clearTimeout); timers=[];
+  if(tracking){clearInterval(tracking.iv);clearInterval(tracking.ui);} tracking=null; booking=null;
+  [routeLine,trailLine,liveMarker].forEach(l=>l&&map.removeLayer(l)); routeLine=trailLine=liveMarker=null;
+  radiusCircle.setStyle({opacity:1,fillOpacity:.04});
+  ['kBook','kWorker','kLeft','kEta','kLast','kSrc'].forEach(k=>$(k).textContent='—');
+  $('trBadge').className='badge b-idle'; $('trBadge').textContent='IDLE';
+  $('lossConn').checked=false; $('lossConn').disabled=true; $('btnSearch').disabled=false;
+  $('p-log').innerHTML=''; $('apiWs').textContent='(no active booking)';
+  clearResults(); map.setView(CENTER,13);
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.t));});
+log('Ready. Choose a skill, click the map to place the customer, then press "Find nearby workers".');
+</script>
+</body>
+</html>
