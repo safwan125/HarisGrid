@@ -1,0 +1,132 @@
+{% extends 'myapp/base.html' %}
+{% load static %}
+
+{% block title %}Books | Between Pages{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/storefront.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="storefront bookstore">
+    <section class="bookstore-hero" aria-labelledby="bookstore-title">
+        <div>
+            <span class="bookstore-eyebrow">A little more wonder, one page at a time</span>
+            <h1 id="bookstore-title">Find your next <em>favorite.</em></h1>
+            <p>Thoughtful reads for curious minds. Search by title, author, genre, price, or publication date.</p>
+        </div>
+        <div class="bookstore-hero__art" aria-hidden="true">
+            <span class="bookstore-hero__sun"></span>
+            <i class="fas fa-book-open"></i>
+        </div>
+    </section>
+
+    <section class="bookstore-browse" aria-labelledby="browse-title">
+        <div class="bookstore-section-heading">
+            <div>
+                <span class="bookstore-eyebrow">The bookshelves</span>
+                <h2 id="browse-title">Explore the collection</h2>
+            </div>
+            <span class="bookstore-result-count">{{ result_count }} book{{ result_count|pluralize }}</span>
+        </div>
+
+        <form class="book-search-form" method="get" action="{% url 'book_list' %}">
+            <div class="book-search-form__field book-search-form__field--wide">
+                <label for="{{ search_form.title.id_for_label }}">Title</label>
+                {{ search_form.title }}
+                {{ search_form.title.errors }}
+            </div>
+            <div class="book-search-form__field book-search-form__field--wide">
+                <label for="{{ search_form.author.id_for_label }}">Author</label>
+                {{ search_form.author }}
+                {{ search_form.author.errors }}
+            </div>
+            <div class="book-search-form__field">
+                <label for="{{ search_form.genre.id_for_label }}">Genre</label>
+                {{ search_form.genre }}
+                {{ search_form.genre.errors }}
+            </div>
+            <div class="book-search-form__field">
+                <label for="{{ search_form.min_price.id_for_label }}">Min price</label>
+                {{ search_form.min_price }}
+                {{ search_form.min_price.errors }}
+            </div>
+            <div class="book-search-form__field">
+                <label for="{{ search_form.max_price.id_for_label }}">Max price</label>
+                {{ search_form.max_price }}
+                {{ search_form.max_price.errors }}
+            </div>
+            <div class="book-search-form__field">
+                <label for="{{ search_form.published_after.id_for_label }}">Published after</label>
+                {{ search_form.published_after }}
+                {{ search_form.published_after.errors }}
+            </div>
+            <div class="book-search-form__field">
+                <label for="{{ search_form.published_before.id_for_label }}">Published before</label>
+                {{ search_form.published_before }}
+                {{ search_form.published_before.errors }}
+            </div>
+            <div class="book-search-form__field">
+                <label for="{{ search_form.sort.id_for_label }}">Sort by</label>
+                {{ search_form.sort }}
+                {{ search_form.sort.errors }}
+            </div>
+            <div class="book-search-form__actions">
+                <button class="book-search-submit" type="submit">
+                    <i class="fas fa-search" aria-hidden="true"></i> Find books
+                </button>
+                <a class="book-search-reset" href="{% url 'book_list' %}">Clear</a>
+            </div>
+        </form>
+
+        {% if genres %}
+        <nav class="book-genre-links" aria-label="Browse by genre">
+            <span>Browse genres</span>
+            {% for genre in genres %}
+                <a href="{% url 'book_list' %}?genre={{ genre.pk }}">{{ genre.name }}</a>
+            {% endfor %}
+        </nav>
+        {% endif %}
+    </section>
+
+    {% if books %}
+        <section class="book-grid" aria-label="Books">
+            {% for book in books %}
+                <article class="book-card">
+                    <div class="book-card__cover">
+                        {% if book.cover_url %}
+                            <img src="{{ book.cover_url }}" alt="Cover of {{ book.title }}" loading="lazy">
+                        {% else %}
+                            <div class="book-card__placeholder" role="img" aria-label="Book cover placeholder">
+                                <span>{{ book.genre.name|slice:":1" }}</span>
+                                <strong>{{ book.title }}</strong>
+                                <small>{{ book.author.name }}</small>
+                            </div>
+                        {% endif %}
+                        <span class="book-card__genre">{{ book.genre.name }}</span>
+                    </div>
+                    <div class="book-card__body">
+                        <div class="book-card__meta">
+                            <span>{{ book.publication_date|date:"M Y" }}</span>
+                            <strong>₹{{ book.price }}</strong>
+                        </div>
+                        <h3>{{ book.title }}</h3>
+                        <p class="book-card__author">by {{ book.author.name }}</p>
+                        {% if book.description %}
+                            <p class="book-card__description">{{ book.description|truncatewords:22 }}</p>
+                        {% else %}
+                            <p class="book-card__description">A new story to add to your reading list.</p>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </section>
+    {% else %}
+        <div class="shop-empty" role="status">
+            <span class="shop-empty__icon"><i class="fas fa-book-open" aria-hidden="true"></i></span>
+            <h2>No books found</h2>
+            <p>Try changing your search or clearing one of the filters.</p>
+            <a class="book-search-submit book-empty__reset" href="{% url 'book_list' %}">See all books</a>
+        </div>
+    {% endif %}
+</main>
+{% endblock %}
