@@ -16,11 +16,12 @@ interface CustomerShellProps {
 export function CustomerShell({ children }: CustomerShellProps) {
   const pathname = usePathname();
 
-  const navLinks = [
+  const navLinks: { label: string; href: string; isStatic?: boolean }[] = [
     { label: "Welcome", href: "/" },
     { label: "Discover Workers", href: "/customer/home" },
     { label: "Live Tracking", href: "/customer/tracking" },
     { label: "Transparent Payment", href: "/customer/payment" },
+    { label: "GeoDispatch Demo", href: "/geo-dispatch-demo.html", isStatic: true },
   ];
 
   return (
@@ -53,16 +54,25 @@ export function CustomerShell({ children }: CustomerShellProps) {
           <nav className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
+              const className = cn(
+                "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors",
+                isActive
+                  ? "bg-primary-light text-primary"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted"
+              );
+              // Static HTML files in /public are not Next.js routes, so use a plain <a>
+              if (link.isStatic) {
+                return (
+                  <a key={link.href} href={link.href} className={className}>
+                    {link.label}
+                  </a>
+                );
+              }
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={cn(
-                    "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors",
-                    isActive
-                      ? "bg-primary-light text-primary"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                  )}
+                  className={className}
                 >
                   {link.label}
                 </Link>
