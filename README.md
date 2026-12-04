@@ -1,166 +1,76 @@
-# SAMARTH Sahakari (समर्थ सहकारी)
-### A Cooperative-Owned, AI-Enabled Service Marketplace
+# HarisGrid
 
-**HarisGrid** is the team repository for SAMARTH, an AI-powered cooperative platform connecting households and communities with verified workers through intelligent job matching, workforce management, and transparent worker welfare.
+HarisGrid connects customers with cooperative service workers. A customer can book a visit, a society can offer it to a qualified member, and that worker can accept, travel, arrive and complete the job. The five workspaces share PostgreSQL records.
 
-SAMARTH is a front-end implementation of a democratic, cooperative-owned service marketplace in India. Unlike conventional extractive gig monopolies, SAMARTH is owned and operated by registered worker cooperative societies, coordinated through central federation workforce intelligence, and anchored in dignity of labour, living wages, and verifiable Digital Skill Passports.
+## Run on your laptop
 
----
+Use Node.js 24 LTS, or Node.js 22.18 or newer. Open this folder in VS Code and run these commands in its PowerShell terminal.
 
-## 🚀 Quick Start
-
-Zero configuration, zero API keys, zero external database setup required. Everything runs locally with typed mock data.
-
-```bash
-# 1. Install dependencies
-npm install
-
-# 2. Run local development server
-npm run dev
-
-# 3. Build production bundle (Zero errors guaranteed)
-npm run build
-
-# 4. Run linter (Zero warnings guaranteed)
-npm run lint
+```powershell
+npm.cmd ci
+npm.cmd run dev
 ```
 
-Once running, navigate to [http://localhost:3000](http://localhost:3000) in your browser.
+Open [HarisGrid on localhost](http://127.0.0.1:3000). The first run creates the database, enables PostGIS, applies migrations and seeds the sample cooperative. Wait for the terminal to print **HarisGrid is ready**. Stop the server with **Ctrl+C**.
 
----
+Choose **Switch workspace** to explore the local sample accounts or create a customer or worker account. Worker applicants can upload three pieces of evidence for a society decision. To try another sample worker, select their name before opening the worker demo. Use separate browser profiles or private windows to try different roles simultaneously.
 
-## 🗺️ The 10 Core Application Routes
+## Try a complete visit
 
-| # | Route | Purpose | Target Form Factor | Key Capabilities |
-|---|---|---|---|---|
-| **1** | [`/`](http://localhost:3000/) | Customer Welcome & Landing | Desktop & Mobile | Four-tier cooperative story, service categories grid, 4-step "How It Works", verified trust message, booking CTAs. |
-| **2** | [`/customer/home`](http://localhost:3000/customer/home) | Worker Discovery & Map | Mobile & Desktop | Service filters, stylized interactive vector map with plotted worker pins, worker cards with tri-pillar badges, pricing, and distance. |
-| **3** | [`/customer/tracking`](http://localhost:3000/customer/tracking) | Booking Tracking | Mobile-First (390px) | 9-status sequential stepper, interactive demo advance control, live trajectory map, ETA countdown, and emergency society escalation. |
-| **4** | [`/customer/payment`](http://localhost:3000/customer/payment) | Transparent Payment | Mobile-First (390px) | Booking summary, itemized wage breakdown with *"illustrative, configurable"* label, UPI & Card options, interactive payment settlement receipt. |
-| **5** | [`/worker/home`](http://localhost:3000/worker/home) | Worker Home | Mobile-First (390px) | Functional availability toggle, direct earnings summary, incoming job dispatch with pre-acceptance compensation, zero-penalty decline, and welfare wallet glimpse. |
-| **6** | [`/worker/passport`](http://localhost:3000/worker/passport) | Digital Skill Passport | Mobile-First (390px) | Guilloche security frame, verified skills, issuing society registration, training history, mathematical inline SVG QR code, and mandatory privacy disclaimer. |
-| **7** | [`/society/verification`](http://localhost:3000/society/verification) | Worker Verification Desk | Desktop (1440px) | Application queue, three separate statuses (Identity, Qualification, Background), document canvas preview, approve/reject controls, and committee audit note logger. |
-| **8** | [`/society/allocation`](http://localhost:3000/society/allocation) | Local Job Allocation | Desktop (1440px) | Unassigned requests, ranked candidate workers with explainable match factors, mandatory worker consent notice, manual dispatch, and emergency federation escalation. |
-| **9** | [`/federation`](http://localhost:3000/federation) | Central Federation Governance | Desktop (1440px) | Network KPIs, regional SVG demand heat map, skill-gap analysis (solar & EV shortages with training), society comparison chart, welfare solvency, policy ratification. |
-| **10** | [`/enterprise`](http://localhost:3000/enterprise) | Institutional Enterprise Portal | Desktop (1440px) | Multi-location hospital/campus summaries, active & recurring maintenance tickets table, contract tier status, quarterly billing, and bulk request modal. |
-| **—** | [`/styleguide`](http://localhost:3000/styleguide) | Design System Showcase | All Viewports | Living design system displaying color palette tokens, type scale, 8px spacing rhythm, brand motifs, UI primitives, and charts. |
+1. Open the customer demo, choose **Find a worker**, select **Electrical**, then **Review electrical visit**. Enter an address and a future time outside the worker’s existing visits. Confirm the booking and keep its reference.
+2. Open the worker demo as Ramesh Kumar Sharma. In **Workday**, select that reference and accept the offer. Choose **Start travelling**, **Mark arrival**, **Start service** and **Complete service**. You can message the customer from the visit.
+3. Return to the customer demo. Select the same booking under **Booking charges**. Settle it with the local payment simulator and print the receipt. The worker’s earnings and welfare balances update in the same transaction.
 
----
+For the sample electrical visit, ₹800 of service charges split into ₹640 labour, ₹80 society operations, ₹48 welfare and ₹32 platform upkeep. ₹80 travel and ₹144 illustrative tax bring the total to ₹1,024. The worker receives ₹720 including travel.
 
-## 🏛️ The Four Tiers of SAMARTH
+## Workspaces
 
-1. **Tier 1: Skilled Cooperative Workers**: Democratic co-owners of their cooperative societies. They receive 80% direct labour compensation, retain full autonomy over job acceptance, and accumulate equity in their Welfare Wallets.
-2. **Tier 2: Cooperative Societies**: Local district operational hubs (e.g., Bengaluru Shramik Sahakari Sangha). They conduct biometric Aadhaar e-KYC onboarding, skill trade attestations, tool libraries, and local job dispatch.
-3. **Tier 3: Central Federation**: Governing directorate overseeing workforce intelligence, regional demand forecasting, model bylaws, living wage floors, and welfare fund solvency.
-4. **Tier 4: Citizens & Institutional Enterprises**: Households and multi-facility enterprises booking reliable, verified technicians with insured workmanship, transparent itemized billing, and zero hidden markups.
+| Workspace | Main workflows |
+| --- | --- |
+| Customer | Search by trade, name or locality, compare rates, inspect a public passport, book and track visits, message the team, review charges, open a case and leave feedback. |
+| Worker | Accept or decline offers, control availability, update visits, share a location during travel, view earnings, apply for welfare support and enrol in training. A scannable passport shares approved skills. |
+| Admin and society | Review membership and employee evidence, record independent verification checks, allocate and escalate work, resolve cases, review welfare requests and process simulated refunds. |
+| GeoDispatch | Move the Phagwara pickup point, choose a trade and radius, inspect eligibility and send standard or emergency offers. The first worker to accept closes competing offers. |
+| Federation | Compare societies and regional demand, review welfare allocations and policy proposals, run seven-day forecasts, adjust six matching weights, inspect capacity gaps and record contextual job feedback. |
+| Enterprise | Review contracts, budgets, facilities and recurring maintenance. Submit a crew request for a specific campus, service, date and team size. Operations staff can progress tickets. |
 
----
+## Project and data
 
-## 🛡️ Mandatory Trust Components
+- `app/` contains Next.js routes. `components/harisgrid/` contains the responsive React workspaces. Space Grotesk and the Figma assets are local in `public/`.
+- `server/start.mjs` runs Next.js and the same-origin Node HTTP API. `server/http.mjs` handles accounts, sessions and requests. The other server modules contain booking, accounting, verification, dispatch and planning logic.
+- `database/migrations/001_cooperative.sql` is Aiswarya’s original 57-table PostgreSQL/PostGIS schema. Subsequent migrations add sessions, employee checks, private evidence, dispatch tracking, enterprise records and booking communication.
+- Melna’s employee checks, Arjun Raj’s Phagwara dispatch data and Noshin M K’s workforce scenarios are represented in `server/fixtures/team-samples.json`. Existing project data supplies the initial directory, societies, booking examples and enterprise contract.
+- Data persists under the ignored `.harisgrid/postgres/` directory. Each clone initialises its own database. To back up the embedded database, stop the app cleanly and copy the entire `.harisgrid/` directory. Keep private evidence and database backups out of Git.
 
-Built once as modular components and reused across the entire codebase:
+## Shared database and accounts
 
-1. **`VerificationBadge` (`/components/trust/VerificationBadge.tsx`)**:
-   - Evaluates **Identity**, **Trade Qualification**, and **Background Clearance** as three separate, independently audited statuses.
-   - Supports `full` panel, `compact` pill, and `inline` variants.
-2. **`WageBreakdown` (`/components/trust/WageBreakdown.tsx`)**:
-   - Itemizes direct labour (80%), travel allowance, cooperative operations (10%), worker welfare wallet (6%), platform upkeep (4%), and statutory GST (18%).
-   - Explicitly displays the mandatory label: `illustrative, configurable`.
-   - Features a proportional visual split bar.
-3. **`QRCode` (`/components/trust/QRCode.tsx`)**:
-   - Zero-dependency mathematical procedural SVG QR code generator with central cooperative seal.
-   - Surfaces the mandatory privacy disclaimer: *"This QR opens an attestable verification status page on the cooperative ledger, not private documents."*
-4. **`SkillPassportCard` (`/components/trust/SkillPassportCard.tsx`)**:
-   - Authentic credential layout enclosed within the guilloche `PassportBorder` security frame.
-   - Highlights accredited competencies (NSDC/NCVT), issuing society, validity term, and client commendations.
-5. **`BookingStatusStepper` (`/components/trust/BookingStatusStepper.tsx`)**:
-   - Sequential progress tracker for all 9 lifecycle states:
-     `Request submitted → Finding workers → Worker notified → Worker accepted → Worker travelling → Worker arrived → Service started → Service completed → Payment settled`.
-   - Features an interactive demo control bar to step forward, backward, or reset.
-6. **`AIMatchExplanation` (`/components/trust/AIMatchExplanation.tsx`)**:
-   - Transparent multi-factor match rationale (skill certification tier, travel proximity, cooperative satisfaction rating, and fatigue balance limits).
-   - Enforces a mandatory worker consent notice: algorithmic coercion is prohibited under cooperative bylaws.
+The default is embedded PostgreSQL with PostGIS. For a shared database, set `DATABASE_URL` in `.env.local` to an empty PostgreSQL 16+ database with PostGIS and pgcrypto available. The migration user must be able to create the extensions, tables and indexes. Use your provider’s TLS configuration for remote connections.
 
----
+Provision staff from a trusted terminal. Stop the app first when using the embedded database. The command prompts for a hidden password. Society and enterprise accounts also prompt for their organisation details.
 
-## 🎨 Design Direction: "Woven Together"
-
-- **Light Theme Only**: Strictly light mode with WCAG AA/AAA contrast ratios throughout.
-- **Palette Tokens**:
-  - Primary: Deep Forest Teal (`#0f3830`, `--primary`)
-  - Accent: Warm Terracotta / Saffron Earth (`#d95d39`, `--accent`)
-  - Canvas: Warm Linen Off-White (`#fbf9f5`, `--background`)
-  - Card: Crisp Warm White (`#ffffff`, `--card`)
-  - Semantic Statuses: Forest Emerald (`#0b6848`, Verified), Warm Ochre (`#9a5200`, Pending), Crimson Alert (`#b91c1c`, Rejected), Amber (`#a16207`, Warning).
-- **Typography**:
-  - Expressive Display Serif: **Fraunces** via `next/font/google` (artisanal prestige, dignity of labour).
-  - Clean Sans: **Plus Jakarta Sans** via `next/font/google` (high legibility, touch ergonomics).
-- **Brand Motifs**:
-  - `Logo.tsx`: Interlocking community knot emblem.
-  - `WeavePattern.tsx`: Reusable procedural SVG background weave pattern (subtle, dense, dots).
-  - `WeaveDivider.tsx`: Knotted section separator.
-  - `PassportBorder.tsx`: Guilloche microtext anti-tamper security frame.
-  - `WeaveCorner.tsx`: Decorative corner accents for certificates and cards.
-
----
-
-## 📂 Project Architecture
-
-```text
-capstone/
-├── package.json               # Next.js 15, React 19, Tailwind CSS v4, Recharts, Lucide
-├── tsconfig.json              # Strict TypeScript with @/* path aliases
-├── next.config.mjs            # Next.js App Router configuration
-├── postcss.config.mjs         # Tailwind v4 PostCSS configuration
-├── README.md                  # System documentation & route catalog
-├── app/
-│   ├── layout.tsx             # Root layout loading Google Fonts & metadata
-│   ├── globals.css            # Tailwind v4 theme tokens & CSS variables
-│   ├── page.tsx               # Screen 1: Customer Welcome & Landing
-│   ├── styleguide/page.tsx    # Living Styleguide & Component Showcase
-│   ├── customer/
-│   │   ├── home/page.tsx      # Screen 2: Worker Discovery & Interactive Map
-│   │   ├── tracking/page.tsx  # Screen 3: 9-Status Booking Stepper & Trajectory
-│   │   └── payment/page.tsx   # Screen 4: Transparent Payment & Settlement
-│   ├── worker/
-│   │   ├── home/page.tsx      # Screen 5: Worker Home, Earnings & Dispatch
-│   │   └── passport/page.tsx  # Screen 6: Digital Skill Passport & SVG QR
-│   ├── society/
-│   │   ├── verification/page.tsx # Screen 7: Tri-Pillar Worker Verification Desk
-│   │   └── allocation/page.tsx   # Screen 8: Explainable Job Allocation & Consent
-│   ├── federation/page.tsx    # Screen 9: Federation Overview, SVG Heatmap & KPIs
-│   └── enterprise/page.tsx    # Screen 10: Multi-Location Institutional SLAs
-├── components/
-│   ├── brand/                 # Logo, WeavePattern, WeaveDivider, PassportBorder, WeaveCorner
-│   ├── ui/                    # Button, Input, Card, Badge, Tabs, Table, Dialog, Switch, Progress, Toast
-│   ├── trust/                 # VerificationBadge, WageBreakdown, SkillPassportCard, QRCode, BookingStatusStepper, AIMatchExplanation
-│   ├── layout/                # CustomerShell, WorkerShell, DashboardShell, MobileTabBar
-│   ├── maps/                  # StylizedMap (Vector street grid), DemandHeatMap (Regional SVG choropleth)
-│   └── charts/                # SocietyComparisonChart, WelfareDistributionChart, SkillGapChart
-├── data/                      # Typed mock datasets (services, workers, bookings, societies, requests, enterprise)
-├── types/                     # Shared TypeScript interfaces & types
-└── lib/                       # utils (cn), formatters (formatINR, formatDate, formatDistance, formatPhone)
+```powershell
+npm.cmd run account -- admin office@example.com "Cooperative Office"
 ```
 
----
+Staff types are `admin`, `society`, `federation` and `enterprise`. Customers and worker applicants can register from the site. The server checks session cookies, staff permissions, record ownership, evidence downloads and status changes. Demo sign-in is limited to loopback connections. Set `HARISGRID_DEMO=false` to disable it.
 
-## 📱 Responsive & Touch Target Guidelines
+## Checks and production build
 
-- **Mobile-First Screens** (`/customer/tracking`, `/customer/payment`, `/worker/home`, `/worker/passport`):
-  - Designed natively at 390px viewport width and scale fluidly to tablet and desktop.
-  - Strict minimum touch target size of **44px × 44px** on all clickable buttons, switches, and navigation pills.
-  - Persistent bottom navigation bar (`MobileTabBar`) for one-thumb mobile operation.
-- **Enterprise & Society Dashboards** (`/society/verification`, `/society/allocation`, `/federation`, `/enterprise`):
-  - Designed natively for 1440px multi-column analytical density.
-  - Gracefully collapse to tablet and mobile: fixed left sidebar transitions seamlessly into an accessible slide-out drawer, complex tables scroll horizontally, and KPI metrics adapt into responsive grid cards.
+```powershell
+npm.cmd run typecheck
+npm.cmd test
+npm.cmd run build
+npm.cmd start
+```
 
----
+The integration suite uses its own temporary database. It covers account access, bookings, payment replay, evidence, dispatch consent, planning, campus selection and persistence after restart.
 
-## 📜 Compliance & Verification
+After a production build, run `npm.cmd run test:acceptance` for a full booking journey in two browser sessions. This command launches its own production server with a disposable database.
 
-- **Node.js**: v20+ / v24.9.0
-- **TypeScript**: Strict mode passing without `any` overrides.
-- **Zero Errors**: `npm run build` generates all static routes with 0 errors.
-- **Zero Warnings**: `npm run lint` passes cleanly with 0 ESLint warnings.
-- **Zero API Keys**: All maps, charts, QR codes, and data fixtures are completely self-contained.
+For read-only browser checks, run an unchanged local sample on port 3100 with `npm.cmd run dev -- --port 3100`, then run `npm.cmd run test:ui` in a second terminal. The suite uses installed Chrome at 1280-pixel desktop and 390-pixel mobile sizes. Set `HARISGRID_BROWSER=msedge` to use Edge.
 
+## Local simulations and optional services
+
+Payments, refunds and benefit credits are local accounting simulations. The app takes no banking credentials. The planning simulator reproduces Noshin’s scenario formulas. Actual booking matches use the same six factors after checking trade proficiency, availability, time off and overlapping visits. The server stores ranked recommendations and factor scores for each booking match. Reviewers make verification decisions in the application.
+
+Worker location sharing requires browser permission and ends at arrival. Workers can also stop sharing from Workday. Abandoned location signals expire after 24 hours and are purged hourly. With a worker position and pickup point available, the default route shows direct distance. Configure `HARISGRID_ROUTER_URL` with a trusted OSRM-compatible server for road geometry and ETA. That server receives the route coordinates. A phone scanning a passport QR needs access to the app’s configured origin. For an authenticated shared installation, configure `HARISGRID_HOST`, `HARISGRID_ORIGIN`, HTTPS and a shared PostgreSQL database.

@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="490" height="270" viewBox="0 0 490 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Project map geometry" clip-path="url(#clip0_0_10)">
+<path id="Vector" d="M490 0H0V270H490V0Z" fill="#F3EFE7"/>
+<path id="Vector_2" d="M490 0H0V270" stroke-width="2.18238" stroke="#DDD5C7"/>
+<path id="Vector_3" d="M0 32.4H490M58.8 0V270" stroke-width="2.18238" stroke="#DDD5C7"/>
+<path id="Vector_4" d="M0 64.8H490M117.6 0V270" stroke-width="2.18238" stroke="#DDD5C7"/>
+<path id="Vector_5" d="M0 97.2H490M176.4 0V270" stroke-width="2.18238" stroke="#DDD5C7"/>
+<path id="Vector_6" d="M0 129.6H490M235.2 0V270" stroke-width="2.18238" stroke="#DDD5C7"/>
+<path id="Vector_7" d="M0 162H490M294 0V270" stroke-width="2.18238" stroke="#DDD5C7"/>
+<path id="Vector_8" d="M0 194.4H490M352.8 0V270" stroke-width="2.18238" stroke="#DDD5C7"/>
+<path id="Vector_9" d="M0 226.8H490M411.6 0V270" stroke-width="2.18238" stroke="#DDD5C7"/>
+<path id="Vector_10" d="M0 259.2H490M470.4 0V270" stroke-width="2.18238" stroke="#DDD5C7"/>
+<path id="Vector_11" d="M-49 81C81.6667 54 179.667 58.5 245 94.5C310.333 130.5 408.333 121.5 539 67.5" stroke-width="10.1845" stroke="white"/>
+<path id="Vector_12" d="M122.5 -27V297" stroke-width="10.1845" stroke="white"/>
+<path id="Vector_13" d="M-49 140.4H539" stroke-width="10.1845" stroke="white"/>
+<path id="Vector_14" d="M-49 216C114.333 198 236.833 171 318.5 135C400.167 99 473.667 72 539 54" stroke-width="10.1845" stroke="white"/>
+<path id="Vector_15" d="M166.6 97.2C167.741 97.5428 168.888 97.8929 170.042 98.2503M294 151.2C292.928 150.649 291.858 150.1 290.792 149.556M175.183 99.8765C177.437 100.604 179.714 101.358 182.016 102.139M187.123 103.901C189.358 104.686 191.616 105.495 193.896 106.328M198.96 108.205C201.18 109.04 203.422 109.897 205.683 110.777M210.703 112.754C212.91 113.633 215.135 114.533 217.38 115.454M222.363 117.52C224.554 118.438 226.764 119.376 228.991 120.332M233.943 122.48C236.12 123.432 238.313 124.402 240.523 125.391M245.447 127.611C247.611 128.595 249.79 129.595 251.984 130.612M256.876 132.897C259.03 133.909 261.199 134.938 263.382 135.983M268.243 138.325C270.385 139.363 272.541 140.417 274.71 141.485M279.548 143.882C281.679 144.944 283.823 146.02 285.981 147.11" stroke-width="5.09223" stroke="#923C18"/>
+</g>
+<defs>
+<clipPath id="clip0_0_10">
+<rect width="490" height="270" fill="white"/>
+</clipPath>
+</defs>
+</svg>

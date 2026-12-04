@@ -1,0 +1,383 @@
+{
+  "geoOrigin": {
+    "lat": 31.2585,
+    "lng": 75.7075
+  },
+  "geoWorkers": [
+    {
+      "code": "W-101",
+      "name": "Ravi Kumar",
+      "skill": "electrician",
+      "lat": 31.261,
+      "lng": 75.714,
+      "verified": true,
+      "available": true,
+      "society": "Phagwara Electricians Coop",
+      "rating": 4.8
+    },
+    {
+      "code": "W-102",
+      "name": "Sukhdev Singh",
+      "skill": "electrician",
+      "lat": 31.248,
+      "lng": 75.69,
+      "verified": true,
+      "available": true,
+      "society": "Phagwara Electricians Coop",
+      "rating": 4.6
+    },
+    {
+      "code": "W-103",
+      "name": "Manoj Yadav",
+      "skill": "electrician",
+      "lat": 31.326,
+      "lng": 75.579,
+      "verified": true,
+      "available": true,
+      "society": "Jalandhar Labour Society",
+      "rating": 4.2
+    },
+    {
+      "code": "W-104",
+      "name": "Imran Ali",
+      "skill": "electrician",
+      "lat": 31.257,
+      "lng": 75.71,
+      "verified": false,
+      "available": true,
+      "society": "Phagwara Electricians Coop",
+      "rating": 4.9
+    },
+    {
+      "code": "W-105",
+      "name": "Gurpreet Kaur",
+      "skill": "caregiver",
+      "lat": 31.265,
+      "lng": 75.702,
+      "verified": true,
+      "available": true,
+      "society": "Green Care Society",
+      "rating": 4.9
+    },
+    {
+      "code": "W-106",
+      "name": "Anita Devi",
+      "skill": "caregiver",
+      "lat": 31.252,
+      "lng": 75.72,
+      "verified": true,
+      "available": false,
+      "society": "Green Care Society",
+      "rating": 4.5
+    },
+    {
+      "code": "W-107",
+      "name": "Harjeet Singh",
+      "skill": "plumber",
+      "lat": 31.27,
+      "lng": 75.725,
+      "verified": true,
+      "available": true,
+      "society": "Phagwara Plumbers Coop",
+      "rating": 4.7
+    },
+    {
+      "code": "W-108",
+      "name": "Deepak Sharma",
+      "skill": "plumber",
+      "lat": 31.24,
+      "lng": 75.73,
+      "verified": true,
+      "available": true,
+      "society": "Phagwara Plumbers Coop",
+      "rating": 4.4
+    },
+    {
+      "code": "W-109",
+      "name": "Baljit Singh",
+      "skill": "plumber",
+      "lat": 31.34,
+      "lng": 75.76,
+      "verified": true,
+      "available": true,
+      "society": "Jalandhar Labour Society",
+      "rating": 4.1
+    },
+    {
+      "code": "W-110",
+      "name": "Sunita Rani",
+      "skill": "cleaner",
+      "lat": 31.259,
+      "lng": 75.696,
+      "verified": true,
+      "available": true,
+      "society": "Clean Homes Society",
+      "rating": 4.6
+    },
+    {
+      "code": "W-111",
+      "name": "Mohan Lal",
+      "skill": "cleaner",
+      "lat": 31.23,
+      "lng": 75.7,
+      "verified": true,
+      "available": true,
+      "society": "Clean Homes Society",
+      "rating": 4.3
+    },
+    {
+      "code": "W-112",
+      "name": "Karan Verma",
+      "skill": "carpenter",
+      "lat": 31.262,
+      "lng": 75.708,
+      "verified": true,
+      "available": true,
+      "society": "Phagwara Carpenters Coop",
+      "rating": 4.5
+    },
+    {
+      "code": "W-113",
+      "name": "Parminder Singh",
+      "skill": "electrician",
+      "lat": 31.243,
+      "lng": 75.723,
+      "verified": true,
+      "available": true,
+      "society": "Phagwara Electricians Coop",
+      "rating": 4.3
+    },
+    {
+      "code": "W-114",
+      "name": "Rakesh Gupta",
+      "skill": "electrician",
+      "lat": 31.255,
+      "lng": 75.7,
+      "verified": true,
+      "available": false,
+      "society": "Phagwara Electricians Coop",
+      "rating": 4.7
+    },
+    {
+      "code": "W-115",
+      "name": "Neha Sharma",
+      "skill": "caregiver",
+      "lat": 31.28,
+      "lng": 75.74,
+      "verified": true,
+      "available": true,
+      "society": "Green Care Society",
+      "rating": 4.4
+    },
+    {
+      "code": "W-116",
+      "name": "Vikas Thakur",
+      "skill": "plumber",
+      "lat": 31.265,
+      "lng": 75.685,
+      "verified": true,
+      "available": true,
+      "society": "Phagwara Plumbers Coop",
+      "rating": 4.8
+    }
+  ],
+  "intelligence": {
+    "workers": [
+      {
+        "name": "Asha",
+        "skills": {
+          "Plumbing": 96,
+          "Electrical": 55,
+          "Cleaning": 60
+        },
+        "cert": 95,
+        "distance": 82,
+        "availability": 100,
+        "experience": 88,
+        "performance": 94,
+        "eligible": true
+      },
+      {
+        "name": "Bilal",
+        "skills": {
+          "Plumbing": 88,
+          "Electrical": 92,
+          "Cleaning": 50
+        },
+        "cert": 90,
+        "distance": 95,
+        "availability": 85,
+        "experience": 78,
+        "performance": 89,
+        "eligible": true
+      },
+      {
+        "name": "Charu",
+        "skills": {
+          "Plumbing": 72,
+          "Electrical": 80,
+          "Cleaning": 96
+        },
+        "cert": 82,
+        "distance": 72,
+        "availability": 100,
+        "experience": 94,
+        "performance": 96,
+        "eligible": true
+      },
+      {
+        "name": "Dev",
+        "skills": {
+          "Plumbing": 91,
+          "Electrical": 66,
+          "Cleaning": 75
+        },
+        "cert": 0,
+        "distance": 98,
+        "availability": 100,
+        "experience": 85,
+        "performance": 92,
+        "eligible": false
+      }
+    ],
+    "factors": ["skill", "cert", "distance", "availability", "experience", "performance"],
+    "weights": {
+      "balanced": [30, 15, 15, 15, 10, 15],
+      "skillLed": [55, 15, 5, 5, 10, 10],
+      "nearby": [15, 10, 40, 15, 10, 10]
+    },
+    "capacity": {
+      "Society A": [
+        {
+          "skill": "Plumbing",
+          "supply": 12,
+          "demand": 18
+        },
+        {
+          "skill": "Electrical",
+          "supply": 8,
+          "demand": 15
+        },
+        {
+          "skill": "Solar",
+          "supply": 3,
+          "demand": 11
+        }
+      ],
+      "Society B": [
+        {
+          "skill": "Plumbing",
+          "supply": 16,
+          "demand": 13
+        },
+        {
+          "skill": "Electrical",
+          "supply": 7,
+          "demand": 12
+        },
+        {
+          "skill": "Solar",
+          "supply": 5,
+          "demand": 8
+        }
+      ],
+      "Society C": [
+        {
+          "skill": "Plumbing",
+          "supply": 9,
+          "demand": 17
+        },
+        {
+          "skill": "Electrical",
+          "supply": 14,
+          "demand": 12
+        },
+        {
+          "skill": "Solar",
+          "supply": 4,
+          "demand": 14
+        }
+      ]
+    },
+    "serviceBase": {
+      "Plumbing": 42,
+      "Electrical": 34,
+      "Cleaning": 58,
+      "Solar technician": 19
+    },
+    "regionMult": {
+      "Society A": 1,
+      "Society B": 0.82,
+      "Society C": 1.18,
+      "Society D": 0.92
+    },
+    "dayFactors": [0.65, 0.74, 0.7, 0.82, 0.88, 0.94, 1],
+    "forecastMultiplier": 1.15,
+    "overview": {
+      "registeredWorkers": 120,
+      "availableWorkers": 86,
+      "forecastRequests": 245,
+      "societies": 4,
+      "weeklyTrend": [27, 31, 29, 35, 39, 42, 46]
+    }
+  },
+  "employees": [
+    {
+      "code": "EMP-2026-084",
+      "name": "Rameshwar Kulkarni",
+      "trade": "Master Electrician & Solar Installer",
+      "hub": "Indiranagar Hub, Zone 4",
+      "years": 7,
+      "society": "Bengaluru Shramik Sahakari Sangha",
+      "appliedDate": "2026-12-01",
+      "checks": {
+        "identity": "verified",
+        "qualification": "pending",
+        "background": "pending"
+      },
+      "evidence": {
+        "identity": "Biometric e-KYC Attestation.pdf",
+        "qualification": "NSDC_Level4_Electrician_Cert.pdf",
+        "background": "District_Clearance_Certificate.pdf"
+      }
+    },
+    {
+      "code": "EMP-2026-085",
+      "name": "Sunita Devi",
+      "trade": "Senior Home Healthcare & Elder Care",
+      "hub": "Jayanagar Hub, Zone 2",
+      "years": 5,
+      "society": "Mysuru Mahila Seva Cooperative",
+      "appliedDate": "2026-12-02",
+      "checks": {
+        "identity": "pending",
+        "qualification": "pending",
+        "background": "pending"
+      },
+      "evidence": {
+        "identity": "Voter_ID_and_Address_Proof.pdf",
+        "qualification": "NCVT_Nursing_Assistant_Diploma.pdf",
+        "background": "Local_Station_NOC_2026.pdf"
+      }
+    },
+    {
+      "code": "EMP-2026-086",
+      "name": "Arjun Nair",
+      "trade": "EV Charger & Smart Meter Technician",
+      "hub": "Whitefield Hub, Zone 1",
+      "years": 4,
+      "society": "Bengaluru Shramik Sahakari Sangha",
+      "appliedDate": "2026-11-29",
+      "checks": {
+        "identity": "verified",
+        "qualification": "verified",
+        "background": "verified"
+      },
+      "evidence": {
+        "identity": "Biometric e-KYC Attestation.pdf",
+        "qualification": "ITI_Electrical_EV_Specialization.pdf",
+        "background": "State_Background_Clearance.pdf"
+      }
+    }
+  ]
+}

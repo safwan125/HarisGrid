@@ -1,4 +1,4 @@
-import { WorkerProfile } from "@/types";
+import type { WorkerProfile } from "@/types";
 
 export const MOCK_WORKERS: WorkerProfile[] = [
   {
@@ -101,7 +101,7 @@ export const MOCK_WORKERS: WorkerProfile[] = [
           completedDate: "2026-11-08",
         },
       ],
-      qrVerificationUrl: "https://samarth.coop/verify/KSP-BSS-2024-0982",
+      qrVerificationUrl: "https://harisgrid.example/verify/KSP-BSS-2024-0982",
       privacyDisclaimer:
         "Scanning this secure QR code opens an attestable verification status page on the cooperative ledger. Private identity documents and personal contacts remain encrypted and protected.",
     },
@@ -200,7 +200,7 @@ export const MOCK_WORKERS: WorkerProfile[] = [
           completedDate: "2026-11-10",
         },
       ],
-      qrVerificationUrl: "https://samarth.coop/verify/KSP-BSS-2024-1140",
+      qrVerificationUrl: "https://harisgrid.example/verify/KSP-BSS-2024-1140",
       privacyDisclaimer:
         "Scanning this QR token verifies state cooperative membership and trade certification ledger without revealing Aadhaar or bank coordinates.",
     },
@@ -292,7 +292,7 @@ export const MOCK_WORKERS: WorkerProfile[] = [
           completedDate: "2026-11-09",
         },
       ],
-      qrVerificationUrl: "https://samarth.coop/verify/KSP-MSM-2023-0441",
+      qrVerificationUrl: "https://harisgrid.example/verify/KSP-MSM-2023-0441",
       privacyDisclaimer:
         "Public credential verifier token. Personal identification numbers are masked in compliance with cooperative privacy bylaws.",
     },
@@ -384,7 +384,7 @@ export const MOCK_WORKERS: WorkerProfile[] = [
           completedDate: "2026-11-07",
         },
       ],
-      qrVerificationUrl: "https://samarth.coop/verify/KSP-BSS-2024-0712",
+      qrVerificationUrl: "https://harisgrid.example/verify/KSP-BSS-2024-0712",
       privacyDisclaimer:
         "Cooperative public validation token. Personal identity and banking credentials are kept private under the Indian Digital Personal Data Protection standards.",
     },
@@ -461,7 +461,7 @@ export const MOCK_WORKERS: WorkerProfile[] = [
       ],
       trainingHistory: [],
       recentServiceHistory: [],
-      qrVerificationUrl: "https://samarth.coop/verify/KSP-PKV-2024-0552",
+      qrVerificationUrl: "https://harisgrid.example/verify/KSP-PKV-2024-0552",
       privacyDisclaimer: "Public verification token for provisional apprentice.",
     },
     welfare: {

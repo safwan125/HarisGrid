@@ -1,4 +1,4 @@
-import { EnterpriseContract } from "@/types";
+import type { EnterpriseContract } from "@/types";
 
 export const MOCK_ENTERPRISE_DATA: EnterpriseContract[] = [
   {

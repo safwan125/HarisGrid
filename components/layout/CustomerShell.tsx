@@ -112,7 +112,7 @@ export function CustomerShell({ children }: CustomerShellProps) {
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <Logo size="sm" variant="icon" />
-            <span>SAMARTH Sahakari • Governed by Federation of Labour Cooperatives</span>
+            <span>HarisGrid • Governed by Federation of Labour Cooperatives</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-xs font-medium">

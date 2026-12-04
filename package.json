@@ -1,17 +1,26 @@
 {
-  "name": "samarth-coop",
+  "name": "harisgrid",
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON server/start.mjs",
     "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "start": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON server/start.mjs --production",
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/workflows.test.mjs",
+    "account": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON server/account.mjs",
+    "test:ui": "node tests/browser.mjs",
+    "test:acceptance": "node tests/production.mjs"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@electric-sql/pglite-postgis": "^0.3.1",
+    "@next/env": "15.5.29",
     "clsx": "^2.1.1",
     "lucide-react": "^1.72.0",
     "next": "^15.5.29",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "recharts": "^3.10.1",
@@ -24,8 +33,13 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.22.0",
     "eslint-config-next": "^15.5.29",
+    "playwright-core": "^1.65.2",
     "postcss": "^8.5.32",
+    "prettier": "^3.10.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=22.18.0"
   }
 }

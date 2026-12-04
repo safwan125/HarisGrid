@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="490" height="270" viewBox="0 0 490 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Project map geometry" clip-path="url(#clip0_0_9)">
+<path id="Vector" d="M490 0H0V270H490V0Z" fill="#F3EFE7"/>
+<path id="Vector_2" d="M490 0H0V270" stroke-width="2.18238" stroke="#DDD5C7"/>
+<path id="Vector_3" d="M0 32.4H490M58.8 0V270" stroke-width="2.18238" stroke="#DDD5C7"/>
+<path id="Vector_4" d="M0 64.8H490M117.6 0V270" stroke-width="2.18238" stroke="#DDD5C7"/>
+<path id="Vector_5" d="M0 97.2H490M176.4 0V270" stroke-width="2.18238" stroke="#DDD5C7"/>
+<path id="Vector_6" d="M0 129.6H490M235.2 0V270" stroke-width="2.18238" stroke="#DDD5C7"/>
+<path id="Vector_7" d="M0 162H490M294 0V270" stroke-width="2.18238" stroke="#DDD5C7"/>
+<path id="Vector_8" d="M0 194.4H490M352.8 0V270" stroke-width="2.18238" stroke="#DDD5C7"/>
+<path id="Vector_9" d="M0 226.8H490M411.6 0V270" stroke-width="2.18238" stroke="#DDD5C7"/>
+<path id="Vector_10" d="M0 259.2H490M470.4 0V270" stroke-width="2.18238" stroke="#DDD5C7"/>
+<path id="Vector_11" d="M-49 81C81.6667 54 179.667 58.5 245 94.5C310.333 130.5 408.333 121.5 539 67.5" stroke-width="10.1845" stroke="white"/>
+<path id="Vector_12" d="M122.5 -27V297" stroke-width="10.1845" stroke="white"/>
+<path id="Vector_13" d="M-49 140.4H539" stroke-width="10.1845" stroke="white"/>
+<path id="Vector_14" d="M-49 216C114.333 198 236.833 171 318.5 135C400.167 99 473.667 72 539 54" stroke-width="10.1845" stroke="white"/>
+</g>
+<defs>
+<clipPath id="clip0_0_9">
+<rect width="490" height="270" fill="white"/>
+</clipPath>
+</defs>
+</svg>

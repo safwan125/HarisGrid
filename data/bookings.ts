@@ -1,4 +1,4 @@
-import { Booking, WageBreakdown } from "@/types";
+import type { Booking, WageBreakdown } from "@/types";
 
 export const SAMPLE_WAGE_BREAKDOWN: WageBreakdown = {
   baseLabour: 640,
@@ -7,7 +7,7 @@ export const SAMPLE_WAGE_BREAKDOWN: WageBreakdown = {
   workerWelfare: 48,
   platformMaintenance: 32,
   taxGst: 144,
-  totalPayable: 944,
+  totalPayable: 1024,
   illustrativeNote: "Illustrative, configurable wage split based on model cooperative bylaws.",
   percentages: {
     workerShare: 80, // 80% to worker direct
@@ -20,7 +20,7 @@ export const SAMPLE_WAGE_BREAKDOWN: WageBreakdown = {
 export const MOCK_BOOKINGS: Booking[] = [
   {
     id: "bk-2026-8819",
-    bookingCode: "SAM-8819",
+    bookingCode: "HG-8819",
     customerId: "cust-priya-nair",
     customerName: "Priya Nair",
     customerPhone: "+91 99801 44520",
@@ -71,7 +71,7 @@ export const MOCK_BOOKINGS: Booking[] = [
   },
   {
     id: "bk-2026-8820",
-    bookingCode: "SAM-8820",
+    bookingCode: "HG-8820",
     customerId: "cust-arjun-mehta",
     customerName: "Arjun Mehta",
     customerPhone: "+91 98210 77611",
@@ -104,7 +104,7 @@ export const MOCK_BOOKINGS: Booking[] = [
       workerWelfare: 72,
       platformMaintenance: 48,
       taxGst: 216,
-      totalPayable: 1416,
+      totalPayable: 1536,
       illustrativeNote: "Illustrative, configurable wage split based on model cooperative bylaws.",
       percentages: {
         workerShare: 80,

@@ -1,4 +1,4 @@
-import { UnassignedJobRequest, VerificationApplication } from "@/types";
+import type { UnassignedJobRequest, VerificationApplication } from "@/types";
 
 export const MOCK_UNASSIGNED_REQUESTS: UnassignedJobRequest[] = [
   {

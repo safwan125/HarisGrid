@@ -6,3 +6,5 @@ out/
 *.log
 .env*
 !.env.example
+.harisgrid/
+.next-dev/

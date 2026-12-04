@@ -85,10 +85,7 @@ export function Logo({
                 textSizes[size]
               )}
             >
-              SAMARTH
-            </span>
-            <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-accent/10 text-accent font-sans">
-              Sahakari
+              HarisGrid
             </span>
           </div>
           <span
